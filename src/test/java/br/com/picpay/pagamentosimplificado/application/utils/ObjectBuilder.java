@@ -23,13 +23,12 @@ public class ObjectBuilder {
         return new User(UUID.fromString("550e8400-e29b-41d4-a716-446655440000"), "Vinicius Alkimin", UserType.INDIVIDUAL_USER, "12345", "vini@email.com", "12345");
     }
 
-    public static Account createAccount(User user, AccountType accountType, BigDecimal initialValue) {
-        return new Account(UUID.fromString("550e8400-e29b-41d4-a716-556655440000"), user, initialValue, accountType);
+    public static Account createAccount(User user, AccountType accountType) {
+        return new Account(UUID.fromString("550e8400-e29b-41d4-a716-556655440000"), user, accountType);
     }
     public static CreationAccountDataDTO createCreationAccountDTO(BigDecimal initialValue) {
         return new CreationAccountDataDTO("550e8400-e29b-41d4-a716-446655440000", AccountType.INDIVIDUAL, initialValue.compareTo(BigDecimal.ZERO) == 0 ? BigDecimal.ZERO : initialValue);
     }
-
     public static TransactionDataDTO createTransactionData() {
         return new TransactionDataDTO("43e2d264-7f4c-11ee-b962-0242ac120002", "4cd3e1d8-7f4c-11ee-b962-0242ac120002", new BigDecimal("250"));
     }

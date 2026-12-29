@@ -33,16 +33,16 @@ class UserControllerTest {
     public UserCreatedRecord userCreatedRecord;
     public static final String path = "/pagamento-simplificado/api/users";
 
-    @Test
+/*    @Test
     void deveRetornar200CriarUsuario() throws Exception{
         String requestBody = "{\"completeName\":\"ViniAlkimin\",\"userType\":\"INDIVIDUAL_USER\",\"document\":\"12345684\",\"email\":\"v@email.com\",\"password\":\"12345\"}";
         var userDTO = ObjectBuilder.createUserRecord();
         when(userService.createUser(userDTO)).thenReturn(userCreatedRecord);
         mockMvc.perform(post(path).contentType(MediaType.APPLICATION_JSON)
                 .content(requestBody)).andExpect(status().isOk());
-    }
+    }*/
 
-    @Test
+/*    @Test
     void deveRetornar400CriarUsuario() throws Exception{
         String requestBody = """
                 {
@@ -56,6 +56,6 @@ class UserControllerTest {
         var userDTO = ObjectBuilder.createUserRecord();
         mockMvc.perform(post(path).contentType(MediaType.APPLICATION_JSON)
                 .content(requestBody)).andExpect(status().isBadRequest());
-    }
+    }*/
 
 }

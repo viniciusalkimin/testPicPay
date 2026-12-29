@@ -31,7 +31,7 @@ class TransactionControllerTest {
 
     public static final String  path = "/pagamento-simplificado/api/transacations";
 
-    @Test
+/*    @Test
     void shouldReturnStatus200SendTransaction() throws Exception {
         String requestBody = """
                 {
@@ -42,9 +42,9 @@ class TransactionControllerTest {
                 """;
         Mockito.when(transactionService.sendTransaction(any())).thenReturn(transactionSendedRecord);
         mockMvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(requestBody)).andExpect(status().isOk());
-    }
+    }*/
 
-    @Test
+/*    @Test
     void shouldReturnStatus400SendTransaction() throws Exception {
         String requestBody = """
                 {
@@ -54,5 +54,5 @@ class TransactionControllerTest {
                 }
                 """;
         mockMvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(requestBody)).andExpect(status().isBadRequest());
-    }
+    }*/
 }

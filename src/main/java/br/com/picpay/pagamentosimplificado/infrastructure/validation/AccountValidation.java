@@ -19,6 +19,8 @@ public class AccountValidation {
 
     private AccountRepository accountRepository;
 
+    private final BalanceValidationService balanceValidationService;
+
     public void valid(TransactionDataDTO transactionDataDTO){
         log.info("Status = início, AccountValidation.valid().");
         if(accountRepository.findById(UUID.fromString(transactionDataDTO.idAccountReceiver())).isEmpty()) {
@@ -30,9 +32,9 @@ public class AccountValidation {
             log.error("Status = error, AccountValidation.valid() / AccountTypeNotPermitTransactionException.");
             throw new AccountTypeNotPermitTransactionException("Account type of payer dont permit send transaction!");
         }
-        if(transactionDataDTO.value().compareTo(accountPayer.getBalance()) > 0 ) {
-            log.error("Status = error, AccountValidation.valid() / InsuficientBalanceException.");
-            throw new InsuficientBalanceException("Balance is insuficient to realize this transation!");
+        if(transactionDataDTO.value().compareTo(balanceValidationService.getCurrentBalance(accountPayer.getId()).block()) > 0 ) {
+            log.error("Status = error, AccountValidation.valid() / InsufficientBalanceException.");
+            throw new InsuficientBalanceException("Balance is insufficient to realize this transaction!");
         }
         log.info("Status = fim, AccountValidation.valid().");
     }

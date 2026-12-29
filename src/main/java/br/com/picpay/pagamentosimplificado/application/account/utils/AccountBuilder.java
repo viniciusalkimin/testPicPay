@@ -15,7 +15,9 @@ public final class AccountBuilder {
         var initialValue = BigDecimal.ZERO;
         if(initialValue.compareTo(creationAccountDataDTO.initialValue()) < 0) {
             initialValue = creationAccountDataDTO.initialValue();
+
+            //Enviar mensagem de criação do AccountBalance
         }
-        return new Account(null, user, initialValue, creationAccountDataDTO.accountType());
+        return new Account(null, user, creationAccountDataDTO.accountType());
     }
 }

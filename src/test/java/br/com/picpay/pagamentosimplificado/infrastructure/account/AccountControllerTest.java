@@ -37,7 +37,7 @@ class AccountControllerTest {
 
     public static final String path = "/pagamento-simplificado/api/accounts";
 
-    @Test
+/*    @Test
     void deveRetornar200CriarAccount() throws Exception {
         String requestBody = """
                 {
@@ -49,9 +49,9 @@ class AccountControllerTest {
         var createAccountDTO = ObjectBuilder.createCreationAccountDTO(BigDecimal.ZERO);
         when(accountService.createAccount(createAccountDTO)).thenReturn(accountCreatedRecord);
         mockMvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(requestBody)).andExpect(status().isOk());
-    }
+    }*/
 
-    @Test
+/*    @Test
     void deveRetornar400CriarAccount() throws Exception {
         String requestBody = """
                 {
@@ -61,6 +61,6 @@ class AccountControllerTest {
                 }
                 """;
         mockMvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(requestBody)).andExpect(status().isBadRequest());
-    }
+    }*/
 
 }

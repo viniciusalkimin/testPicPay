@@ -24,8 +24,6 @@ public class Account {
     @OneToOne
     private User holder;
 
-    private BigDecimal balance;
-
     @Enumerated(EnumType.STRING)
     private AccountType accountType;
 

@@ -2,6 +2,7 @@ package br.com.picpay.pagamentosimplificado.infrastructure.transaction.service.i
 
 import br.com.picpay.pagamentosimplificado.infrastructure.validation.AccountValidation;
 import br.com.picpay.pagamentosimplificado.application.utils.ObjectBuilder;
+import br.com.picpay.pagamentosimplificado.infrastructure.validation.TransactionValidation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -22,6 +23,9 @@ class TransactionServiceImplTest {
 
     @Mock
     AccountValidation accountValidation;
+
+    @Mock
+    TransactionValidation transactionValidation;
 
     @Test
     void shouldSendTransactionWithSuccess() {

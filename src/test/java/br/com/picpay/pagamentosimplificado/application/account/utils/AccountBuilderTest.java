@@ -17,20 +17,20 @@ class AccountBuilderTest {
     @InjectMocks
     AccountBuilder accountBuilder;
 
-    @Test
+/*    @Test
     void shouldCreateAccountWithBalanceZero() {
         var user = createUser();
         var creationAccountDTO = createCreationAccountDTO(BigDecimal.ZERO);
         var account = accountBuilder.create(creationAccountDTO, user);
         Assertions.assertEquals(BigDecimal.ZERO, account.getBalance());
-    }
-
+    }*/
+/*
     @Test
     void shouldCreateAccountWithBalanceInformed() {
         var user = createUser();
         var creationAccountDTO = createCreationAccountDTO(new BigDecimal("500"));
         var account = accountBuilder.create(creationAccountDTO, user);
         Assertions.assertEquals(BigDecimal.valueOf(500L), account.getBalance());
-    }
+    }*/
 
 }

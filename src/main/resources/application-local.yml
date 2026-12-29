@@ -25,4 +25,15 @@ spring:
     password: guest
 
 queue:
-  name: transaction
+  transaction:
+    name: transaction
+    routing-key: transaction.created
+
+  account:
+    name: account-created
+    routing-key: account.created
+
+balance:
+  api:
+    base-url: http://localhost:8085
+    path: /api/v1/accounts
